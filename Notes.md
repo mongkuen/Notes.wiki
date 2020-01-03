@@ -30,6 +30,7 @@ Hasura automatically provided GraphQL queries and CRUD mutations
 NOTE: I am following backend/database conventions of using snake case for table/column names. Although I find this often conflicts with the linting rules on the frontend. This is a general irritation of mine
 
 **Frontend**
+
 Apollo Boost makes setting up client GraphQL pretty simple
 
 Made interfaces for the queries in `src/queries.ts`. I prefer putting queries/api endpoints in a dedicated folder or file. But maybe it's more conventional to colocate components and queries together?
