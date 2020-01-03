@@ -36,3 +36,14 @@ Made interfaces for the queries in `src/queries.ts`. I prefer putting queries/ap
 
 Follow docs to set up `ApolloProvider` on app root. All modifications SHOULD have loading/error states in the design (ie: spinners/progress for loading, button disables to prevent refetching, error toasts/messages on error/network issue) 
 
+Components I generally put in their own folder as an `index` file. This makes it easier to co-locate styles, tests, or component specific helpers/services etc. 
+
+If I need to test for something undefined, typically I like to make the explicit `=== undefined` comparison instead of testing for truthy/falsy values. Been bitten too many times with `0` and `''` being falsy. The new `??` operator looks very promising. 
+
+#### 6. [Dynamic component config](https://github.com/mongkuen/Notes/commit/0263c3ef3f0ee669e25b62984a6983c765d9dff1)
+
+Time to refactor Notes/DueNotes into their own components, and flesh out the `src/appConfig.ts` interfaces that specify the components for Display/Modal for each type of note. Added `name` property for a text label, and `dataSource` to point it at the right Hasura data table
+
+Used `keys(appConfig)` where I can, to avoid hardcoding specific types of notes - instead iterating through all types of notes. 
+
+Modal/Display components kept very simple at this point. Only testing out the `appConfig` works to dynamically render the correct components
