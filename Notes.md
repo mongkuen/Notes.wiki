@@ -21,7 +21,7 @@ Haven't really used GraphQL extensively. Only some modest work with Gatsby. Hear
 
 Backend schema pretty simple => `id`, `text`, `created_at`, `updated_at`
 
-`due_notes` had additional field of requiring a due date. I think using UTC timestamps is just generally the smartest way to deal with time sensitive things. (not worrying if database datetime is using tz, or if it's in another tz than your other services, or if tz might have issues translating in the client) 
+`due_notes` had additional field of requiring a due date. I think using UTC timestamps is just generally the smartest way to deal with time sensitive things. (not worrying if database datetime is using tz, or if it's in another tz than your other services, or if tz might have issues translating in the client). Also makes time comparison trivial with numerical operators.
 
 You only worry about converting Local Time to UTC timestamp, and vice versa. 
 
@@ -65,9 +65,34 @@ Hasura offers `insert_notes` mutation. Simply used that.
 
 After mutation happened, I refetched `ALL_NOTES`. This is not production ready because refetching `ALL_NOTES` on an update is not a scalable solution. Optimally I would get the return data from the mutation, read the local cache, edit the data, and write back to the cache. This is simply a decision made on a time crunch. 
 
-Added some additional state for retries/errors. 
+Added some additional state for retries/errors. Front end validation for text field before button is enabled. 
 
 #### 9. [Add due notes complete](https://github.com/mongkuen/Notes/commit/49bfa08b944f12d9b9bdcca92ae5a46eec48de19)
-Same deal as above
+Same deal as above. 
 
-#### 10. [
+Logic to help put due date 3 days into the future. Plus additional validation to error if you're setting a due date that is already in the past. 
+
+#### 10. [Note delete complete](https://github.com/mongkuen/Notes/commit/8f35ea497e57bb439155eade7b18d49eca96822e)
+This wasn't in the specs, but it felt wrong to have a reminder list with no way of clearing done reminders. 
+Used simple alert confirm box for deletion. 
+
+Also added button disabling in the modal when the request is loading to prevent double-fires. 
+
+#### 11. [Delete due notes complete](https://github.com/mongkuen/Notes/commit/45369d07e624ee2b4bc3e00a8b4414c2ac45b05f)
+Same deal as above.
+
+#### 12. [Add some unit tests](https://github.com/mongkuen/Notes/commit/f9bc12f66146fe3a15ce8657a0892b0df26631c5)
+Some simple unit tests. Not much to explain here. 
+
+#### 13. => Styling
+There's a lot of ways to skin this cat. For this project I just tried to make styles simple using vanilla css. I didn't was time configuring stylelint as styling doesn't seem to be the major focus of this exercise. 
+
+I've tried things like CSS modules and styled-components. But I generally find them a little awkward and a little susceptible to footguns. But maybe that's just my lower familiarity. 
+
+I prefer using Sass for my styling. I think Sass functions, css viewport selectors, and CSS calculations to cover 98% of real-world styling concerns. It's also more performant if styles do not have to be calculated at runtime. 
+
+I like [Palantir's BlueprintJS style guidelines](https://github.com/palantir/blueprint/wiki/Coding-guidelines#sass). I.e. unambiguous class names, using nesting only when required so the intention is clear, prefixing classnames, avoiding tying HTML structure to CSS styles. 
+
+Generally speaking the main point is to keep styling rules as simple as possible. Use classes mostly, don't overcomplicate rules and selectors. 
+
+Each component is in a separate folder with their own css file. Then there are styles that are common to certain components, and you can group them together (say common modal styles), and have more special component-specific styles in co-located with their component. 
