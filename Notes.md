@@ -1,6 +1,6 @@
 #### 1. [Initial Commit](https://github.com/mongkuen/Notes/commit/b65f15ee83d745c0779ad396b9a14cf5adbe6d0c)
 #### 2. [CRA init](https://github.com/mongkuen/Notes/commit/09ec8161c3137a6927f6b3f2dac73ecfa5e9a6b4)
-Not much to note here
+Initialized CRA with Typescript => I feel once you get used to building things in Typescript you get nervous building things without it. 
 
 #### 3. [add Eslint/Prettier/Abs paths](https://github.com/mongkuen/Notes/commit/24f6502793a36523f15cd6773aab07b816846304)
 
@@ -12,3 +12,27 @@ I'm not an expert at accessibility, but I like having `"plugin:jsx-a11y/recommen
 
 #### 4. [Cleanup codestyle and structure](https://github.com/mongkuen/Notes/commit/f7e80766883eecea9b7cc8f31e74854a1b7d608f) 
 Just moving files around
+
+#### 5. [Notes fetching and display](https://github.com/mongkuen/Notes/commit/e593badafd320028bb7a569bc1529ba5041230e2)
+
+**Backend**
+
+Haven't really used GraphQL extensively. Only some modest work with Gatsby. Heard good things about Hasura, decided to play around with it. Deployed an instance onto Heroku to finish the backend
+
+Backend schema pretty simple => `id`, `text`, `created_at`, `updated_at`
+
+`due_notes` had additional field of requiring a due date. I think using UTC timestamps is just generally the smartest way to deal with time sensitive things. (not worrying if database datetime is using tz, or if it's in another tz than your other services, or if tz might have issues translating in the client) 
+
+You only worry about converting Local Time to UTC timestamp, and vice versa. 
+
+Hasura automatically provided GraphQL queries and CRUD mutations
+
+NOTE: I am following backend/database conventions of using snake case for table/column names. Although I find this often conflicts with the linting rules on the frontend. This is a general irritation of mine
+
+**Frontend**
+Apollo Boost makes setting up client GraphQL pretty simple
+
+Made interfaces for the queries in `src/queries.ts`. I prefer putting queries/api endpoints in a dedicated folder or file. But maybe it's more conventional to colocate components and queries together?
+
+Follow docs to set up `ApolloProvider` on app root. All modifications SHOULD have loading/error states in the design (ie: spinners/progress for loading, button disables to prevent refetching, error toasts/messages on error/network issue) 
+
