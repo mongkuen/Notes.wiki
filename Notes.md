@@ -48,3 +48,26 @@ Time to refactor Notes/DueNotes into their own components, and flesh out the `sr
 Used `keys(appConfig)` where I can, to avoid hardcoding specific types of notes - instead iterating through all types of notes. 
 
 Modal/Display components kept very simple at this point. Only testing out the `appConfig` works to dynamically render the correct components
+
+#### 7. [Modal logic with store complete](https://github.com/mongkuen/Notes/commit/2ffe6b74a93941ac8b4eee88e305175c978402a5)
+
+I've heard about Apollo's cache store. So I decided to see if it is worthwhile replacing redux with Apollo's local cache. (Verdict: I'm not fully convinced. I feel redux is great for UI presentation state that would be a little convoluted to put in Apollo's cache)
+
+Initialized the cache values, created `setOpenModal` mutation and resolver. 
+Instead of passing a boolean prop to modal for its open state, I chose to set the string of the config component as the currently open modal (`components/modals/modalStates`). This prevents invalid states such as somehow two modals being `true` and open at the same time. 
+
+Adding a note sets the note type as the open modal string. Each modal's query reads the client cache. Close button sets cache to `'closed'`
+
+No styling yet. Just text components that help visualize state changes. I typically like to reserve styling to the end. 
+
+#### 8. [Add notes](https://github.com/mongkuen/Notes/commit/69997b82eeea1307109b299ced838a46ed7aad9f)
+Hasura offers `insert_notes` mutation. Simply used that. 
+
+After mutation happened, I refetched `ALL_NOTES`. This is not production ready because refetching `ALL_NOTES` on an update is not a scalable solution. Optimally I would get the return data from the mutation, read the local cache, edit the data, and write back to the cache. This is simply a decision made on a time crunch. 
+
+Added some additional state for retries/errors. 
+
+#### 9. [Add due notes complete](https://github.com/mongkuen/Notes/commit/49bfa08b944f12d9b9bdcca92ae5a46eec48de19)
+Same deal as above
+
+#### 10. [
